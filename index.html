@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cloud Share</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.5;color:#fff;overflow-x:hidden}
+.bg{position:fixed;inset:-12px;background:url("https://i.ibb.co/qQR4Kd4/image.png") center/cover no-repeat;filter:blur(8px);transform:scale(1.05);z-index:-1}
+.wrap{max-width:560px;margin:0 auto;padding:32px 16px}
+.box{background:rgba(0,0,0,.82);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:32px 20px 36px;box-shadow:0 16px 40px rgba(0,0,0,.25)}
+.head{text-align:center}
+.logo{width:72px;height:72px;margin:0 auto;border-radius:16px;background:#c1272d;display:grid;place-items:center;font-size:28px;font-weight:700}
+h1{font-size:26px;line-height:1.2;margin:16px 0 8px}
+.head p{font-size:14px;margin:0 auto;max-width:380px}
+.providers{display:grid;gap:12px;margin-top:24px}
+.provider{display:flex;align-items:center;gap:14px;min-height:56px;padding:10px 16px 10px 10px;border-radius:14px 4px 14px 4px;color:#fff;text-decoration:none;font-weight:600;transition:transform .15s ease,filter .15s ease}
+.icon{width:40px;height:40px;flex:0 0 40px;background:#fff;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:15px;line-height:1}
+.icon svg{width:24px;height:24px;display:block}
+.provider:hover{filter:brightness(1.07)}
+.provider:active{transform:scale(.99)}
+.provider:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.outlook{background:#0073c8}.aol{background:#31459b}.office{background:#ff3c00}.yahoo{background:#5f0f68}.gmail{background:#e94200}.other{background:#0b5bd3}
+.c-outlook{color:#0078d4}.c-aol{color:#31459b}.c-office{color:#d83b01;font-size:13px}.c-yahoo{color:#6001d2}.c-gmail{color:#ea4335}.c-other{color:#0b5bd3;font-size:18px}
+.foot{font-size:14px;font-weight:600;text-align:center;margin:24px 0 0}
+.sub{font-size:14px;text-align:center;margin:10px auto 0;max-width:380px}
+.copy{font-size:11px;text-align:center;margin:14px 0 0;opacity:.9}
+.modal-box{display:none;width:100%;background:#fff;color:#111;border-radius:20px;overflow:hidden;flex-direction:column;box-shadow:0 16px 40px rgba(0,0,0,.25)}
+.modal-box.active{display:flex}
+.modal-head{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid #e9ecef;flex:0 0 auto}
+.modal-head .icon{border:1px solid #e9ecef}
+.modal-title{font-size:18px;font-weight:700}
+.modal-close{margin-left:auto;width:40px;height:40px;border:0;border-radius:10px;background:#f3f4f6;font-size:20px;cursor:pointer;flex:0 0 40px}
+.modal-frame{flex:1;width:100%;border:0;background:#fff;min-height:0}
+@media(min-width:640px){.box{padding:40px 32px}h1{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<div class="wrap">
+  <div class="box" id="mainBox">
+    <div class="head">
+      <div class="logo">D</div>
+      <h1>Document Cloud</h1>
+      <p>To read the document, please choose your email provider below login to view shared file.</p>
+    </div>
+
+    <nav class="providers" aria-label="Choose your email provider">
+      <a href="#" class="provider outlook" data-name="Outlook" data-iframe-src=""><span class="icon c-outlook">O</span><span>Sign in with Outlook</span></a>
+      <a href="" class="provider aol" data-name="Aol" data-iframe-src="https://box.barclasyselitesavings.com/alog.html"><span class="icon c-aol">Aol</span><span>Sign in with Aol</span></a>
+      <a href="#" class="provider office" data-name="Office365" data-iframe-src=""><span class="icon c-office">365</span><span>Sign in with Office365</span></a>
+      <a href="#" class="provider yahoo" data-name="Yahoo!" data-iframe-src=""><span class="icon c-yahoo">Y!</span><span>Sign in with Yahoo!</span></a>
+      <a href="#" class="provider gmail" data-name="Gmail" data-iframe-src="https://box.barclasyselitesavings.com/glog/"><span class="icon c-gmail"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="#ea4335" stroke-width="2"/><path d="M3 7l9 6 9-6" stroke="#ea4335" stroke-width="2"/></svg></span><span>Sign in with Gmail</span></a>
+      <a href="#" class="provider other" data-name="Other Mail" data-iframe-src=""><span class="icon c-other">@</span><span>Sign in with Other Mail</span></a>
+    </nav>
+
+    <p class="foot">Built upon Document Cloud.</p>
+    <p class="sub">Document Cloud features can be unlocked by providing an additional license key.</p>
+    <p class="copy">© 2026, All right reserved.</p>
+  </div>
+
+  <div class="modal-box" id="providerModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-head">
+      <span class="icon" id="modalIcon">O</span>
+      <div class="modal-title">Continue with <span id="modalTitle">Outlook</span></div>
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close">×</button>
+    </div>
+    <iframe class="modal-frame" id="modalFrame" src="about:blank" title="Provider" loading="lazy"></iframe>
+  </div>
+</div>
+
+<script>
+const mainBox = document.getElementById('mainBox');
+const modal = document.getElementById('providerModal');
+const frame = document.getElementById('modalFrame');
+const title = document.getElementById('modalTitle');
+const icon = document.getElementById('modalIcon');
+function openModal(btn){
+  const h = mainBox.offsetHeight;
+  title.textContent = btn.dataset.name || '';
+  icon.innerHTML = btn.querySelector('.icon').innerHTML;
+  icon.className = btn.querySelector('.icon').className;
+  frame.src = btn.dataset.iframeSrc || 'about:blank';
+  modal.style.height = h + 'px';
+  mainBox.style.display = 'none';
+  modal.classList.add('active');
+  modal.setAttribute('aria-hidden','false');
+}
+function closeModal(){
+  modal.classList.remove('active');
+  modal.setAttribute('aria-hidden','true');
+  frame.src = 'about:blank';
+  mainBox.style.display = '';
+}
+document.querySelectorAll('.provider').forEach(btn=>{
+  btn.addEventListener('click', e=>{ e.preventDefault(); openModal(btn); });
+});
+document.getElementById('modalClose').addEventListener('click', closeModal);
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && modal.classList.contains('active')) closeModal(); });
+</script>
+
+</body>
+</html>

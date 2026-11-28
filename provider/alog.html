@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in to AOL</title>
+<style>
+  .wrap{
+    --blue:#1c6ef2; --blue-d:#1558c9; --ink:#0d0d0d; --muted:#5b6472;
+    --line:#dfe3ea; --red:#c62828; --green:#128a3f;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink); background:#fff; padding:0 24px 44px; box-sizing:border-box;
+  }
+  .wrap *{box-sizing:border-box}
+  .topbar{display:flex;align-items:center;justify-content:space-between;max-width:900px;margin:0 auto;padding:18px 0 14px;border-bottom:1px solid var(--line)}
+  .brand{font-size:30px;font-weight:800;letter-spacing:-1.5px;line-height:1}
+  .brand .dot{color:#f5b301}
+  .topnav{display:flex;gap:20px;align-items:center}
+  .topnav a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;opacity:.75}
+  .topnav a:hover{opacity:1;text-decoration:underline}
+  .topnav .help{opacity:.5;font-weight:500}
+
+  .stage{max-width:420px;margin:32px auto 0}
+  .steps{display:flex;gap:6px;justify-content:center;margin-bottom:18px}
+  .steps i{width:26px;height:4px;border-radius:2px;background:#e4e8ee;transition:background .25s}
+  .steps i.on{background:var(--blue)}
+
+  .card{border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 12px 32px -12px rgba(16,24,40,.12);position:relative}
+  .panel.center{text-align:center}
+  h1{font-size:25px;margin:0 0 6px;letter-spacing:-.5px}
+  .sub{margin:0 0 20px;color:var(--muted);font-size:14px;line-height:1.45}
+  .sub strong{color:var(--ink)}
+  .mt{margin-top:12px}
+
+  .back{position:absolute;left:14px;top:14px;width:32px;height:32px;border:0;border-radius:50%;background:#f3f5f9;font-size:15px;cursor:pointer;color:var(--ink)}
+  .back:hover{background:#e8ecf3}
+
+  .avatar{width:52px;height:52px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:21px;display:flex;align-items:center;justify-content:center;margin:2px 0 14px}
+
+  .field{margin-bottom:15px}
+  label{display:block;font-size:13px;font-weight:600;margin-bottom:7px}
+  input[type=text],input[type=password]{width:100%;height:46px;padding:0 13px;font-size:15px;border:1px solid #c8cfda;border-radius:9px;background:#fff;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s}
+  input::placeholder{color:#98a2b3}
+  input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(28,110,242,.16)}
+  .field.bad input{border-color:var(--red)}
+  .err{display:none;color:var(--red);font-size:12.5px;margin-top:6px}
+  .field.bad .err,.err.show{display:block}
+
+  .pwrow{position:relative}
+  .pwrow input{padding-right:64px}
+  .reveal{position:absolute;right:8px;top:8px;height:30px;padding:0 9px;border:0;background:transparent;color:var(--blue);font-size:13px;font-weight:700;cursor:pointer;border-radius:6px}
+  .reveal:hover{background:rgba(28,110,242,.08)}
+
+  .row{display:flex;align-items:center;justify-content:space-between;margin:2px 0 18px;gap:10px}
+  .check{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;margin:0;cursor:pointer}
+  .check input{width:16px;height:16px;accent-color:var(--blue);cursor:pointer}
+  .link{color:var(--blue);text-decoration:none;font-size:13.5px;font-weight:600}
+  .link:hover{text-decoration:underline}
+
+  .primary{width:100%;height:48px;border:0;border-radius:999px;cursor:pointer;background:var(--blue);color:#fff;font-size:16px;font-weight:700;transition:background .15s,transform .05s}
+  .primary:hover{background:var(--blue-d)}
+  .primary:active{transform:translateY(1px)}
+  .ghost{width:100%;height:46px;border:1px solid #c8cfda;border-radius:999px;background:#fff;font-size:14.5px;font-weight:600;color:var(--ink);cursor:pointer}
+  .ghost:hover{background:#f7f9fc}
+
+  .or{position:relative;text-align:center;margin:20px 0 16px}
+  .or::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line)}
+  .or span{position:relative;background:#fff;padding:0 12px;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.6px}
+  .create{text-align:center;font-size:14px;color:var(--muted);margin:20px 0 0}
+
+  .otp{display:flex;gap:8px;margin:4px 0 6px}
+  .otp input{flex:1;min-width:0;height:52px;text-align:center;font-size:19px;font-weight:700;border:1px solid #c8cfda;border-radius:9px;outline:none;padding:0;color:var(--ink)}
+  .otp input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(28,110,242,.16)}
+  .otperr{margin-bottom:14px}
+  .resend{font-size:13.5px;color:var(--muted);text-align:center;margin:16px 0 0}
+  .linkbtn{border:0;background:none;padding:0;color:var(--blue);font-weight:700;font-size:13.5px;cursor:pointer}
+  .linkbtn:disabled{color:#98a2b3;cursor:default}
+
+  .tick{width:62px;height:62px;border-radius:50%;background:#e8f7ee;color:var(--green);font-size:29px;display:flex;align-items:center;justify-content:center;margin:6px auto 16px}
+  .summary{text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;background:#f7f9fc;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:4px 0 18px;line-height:1.8}
+  .summary b{color:var(--muted);font-weight:400}
+  .summary .v{word-break:break-all}
+
+  .capture{margin-top:22px;border:1px dashed #c8cfda;border-radius:12px;padding:14px 16px;background:#fbfcfe}
+  .caphead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .caphead h2{font-size:11.5px;text-transform:uppercase;letter-spacing:.8px;margin:0;color:var(--muted)}
+  .tiny{border:0;background:none;color:var(--blue);font-size:12px;cursor:pointer;font-weight:700;margin-left:12px}
+  .caplist{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.6;margin:0;white-space:pre-wrap;word-break:break-all;color:#243044}
+
+  .foot{max-width:420px;margin:32px auto 0;display:flex;flex-wrap:wrap;gap:16px;font-size:12.5px;color:var(--muted)}
+  .foot a{color:var(--muted);text-decoration:none}
+  .foot a:hover{text-decoration:underline}
+  .foot span{margin-left:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">AOL<span class="dot">.</span></div>
+    <nav class="topnav">
+      <a href="#">Mail</a><a href="#">News</a><a href="#">Finance</a><a href="#" class="help">Help</a>
+    </nav>
+  </header>
+
+  <main class="stage">
+    <div class="steps" id="steps">
+      <i class="on"></i><i></i><i></i>
+    </div>
+
+    <section class="card">
+      <!-- STEP 1 -->
+      <div class="panel" data-panel="1">
+        <h1>Sign in</h1>
+        <p class="sub">to continue to <strong>AOL Mail</strong></p>
+        <form id="f1" novalidate>
+          <div class="field">
+            <label for="email">Username, email or mobile</label>
+            <input id="email" type="text" autocomplete="username" spellcheck="false" autocapitalize="none" placeholder="you@aol.com">
+            <div class="err">Enter a valid email, username or mobile number.</div>
+          </div>
+          <button class="primary" type="submit">Next</button>
+        </form>
+        <div class="or"><span>or</span></div>
+        <button class="ghost" type="button" id="toCode">Sign in with a one-time code</button>
+        <p class="create">New to AOL? <a href="#" class="link">Create an account</a></p>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="panel" data-panel="2" hidden>
+        <button class="back" type="button" data-back="1" aria-label="Back">&#8592;</button>
+        <div class="avatar" id="avatar">J</div>
+        <h1 id="greet">Welcome back</h1>
+        <p class="sub" id="who">Enter your password to sign in</p>
+        <form id="f2" novalidate>
+          <div class="field">
+            <label for="pw">Password</label>
+            <div class="pwrow">
+              <input id="pw" type="password" autocomplete="current-password" placeholder="Password">
+              <button type="button" class="reveal" id="reveal">Show</button>
+            </div>
+            <div class="err">Enter your password.</div>
+          </div>
+          <div class="row">
+            <label class="check"><input type="checkbox" id="stay" checked><span>Stay signed in</span></label>
+            <a href="#" class="link">Forgot password?</a>
+          </div>
+          <button class="primary" type="submit">Sign in</button>
+        </form>
+        <button class="ghost mt" type="button" id="useCode">Use a one-time code instead</button>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="panel" data-panel="3" hidden>
+        <button class="back" type="button" data-back="2" aria-label="Back">&#8592;</button>
+        <h1>Verify it's you</h1>
+        <p class="sub">We sent a 6-digit code to <strong id="dest">your email</strong>. It expires in 10 minutes.</p>
+        <form id="f3" novalidate>
+          <div class="otp" id="otp">
+            <input inputmode="numeric" maxlength="1" aria-label="Digit 1">
+            <input inputmode="numeric" maxlength="1" aria-label="Digit 2">
+            <input inputmode="numeric" maxlength="1" aria-label="Digit 3">
+            <input inputmode="numeric" maxlength="1" aria-label="Digit 4">
+            <input inputmode="numeric" maxlength="1" aria-label="Digit 5">
+            <input inputmode="numeric" maxlength="1" aria-label="Digit 6">
+          </div>
+          <div class="err otperr" id="otpErr">Enter the full 6-digit code.</div>
+          <button class="primary" type="submit">Verify</button>
+        </form>
+        <p class="resend">Didn't get it? <button type="button" class="linkbtn" id="resend">Resend code</button> <span id="timer"></span></p>
+        <p class="resend"><a href="#" class="link" data-back="1">Try another way</a></p>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="panel center" data-panel="4" hidden>
+        <div class="tick">&#10003;</div>
+        <h1>You're signed in</h1>
+        <p class="sub">Signed in as <strong id="doneWho"></strong></p>
+        <div class="summary" id="summary"></div>
+        <button class="primary" type="button" id="restart">Return to AOL Mail</button>
+        <button class="ghost mt" type="button" id="signout">Sign out</button>
+      </div>
+    </section>
+
+    <section class="capture" id="capture" hidden>
+      <div class="caphead">
+        <h2>Captured flow</h2>
+        <span>
+          <button type="button" class="tiny" id="copy">Copy JSON</button>
+          <button type="button" class="tiny" id="clear">Clear</button>
+        </span>
+      </div>
+      <pre class="caplist" id="caplist"></pre>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <a href="#">Terms</a><a href="#">Privacy</a><a href="#">About our ads</a><a href="#">Help</a>
+    <span>&copy; 2026 AOL</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  const state = { user:'', pass:'', code:'', stay:true, started:Date.now() };
+  const $ = s => document.querySelector(s);
+  const steps = $('#steps'), capture = $('#capture'), caplist = $('#caplist');
+
+  function show(n){
+    document.querySelectorAll('.panel').forEach(p => p.hidden = p.dataset.panel !== String(n));
+    [...steps.children].forEach((d,i) => d.classList.toggle('on', i < Math.min(n,3)));
+    window.scrollTo({top:0, behavior:'smooth'});
+    const first = document.querySelector('.panel:not([hidden]) input');
+    if (first) setTimeout(() => first.focus(), 60);
+  }
+
+  function mask(v){
+    if (v.includes('@')){
+      const [u,d] = v.split('@');
+      return (u.length > 2 ? u[0] + '*'.repeat(Math.min(u.length-2,4)) + u.slice(-1) : u[0] + '*') + '@' + d;
+    }
+    return v.length > 3 ? v.slice(0,2) + '*'.repeat(v.length-2) : v[0] + '*';
+  }
+  function displayName(v){
+    const base = v.includes('@') ? v.split('@')[0] : v;
+    return base.charAt(0).toUpperCase() + base.slice(1).replace(/[._-]/g,' ');
+  }
+
+  function log(){
+    capture.hidden = false;
+    const rows = {
+      identifier: state.user,
+      password: state.pass || '(skipped)',
+      otp_code: state.code || '(not used)',
+      stay_signed_in: state.stay,
+      step_reached: document.querySelector('.panel:not([hidden])').dataset.panel,
+      elapsed_s: ((Date.now() - state.started)/1000).toFixed(1),
+      user_agent: navigator.userAgent.slice(0, 80)
+    };
+    caplist.textContent = JSON.stringify(rows, null, 2);
+  }
+
+  const bad = el => el.closest('.field').classList.add('bad');
+
+  // step 1
+  $('#f1').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = $('#email').value.trim();
+    const okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    const okUser = /^[a-z0-9._-]{3,}$/i.test(v);
+    const okPhone = /^\+?[\d\s()-]{7,}$/.test(v);
+    if (!(okEmail || okUser || okPhone)) return bad($('#email'));
+    state.user = v;
+    $('#greet').textContent = 'Welcome, ' + displayName(v);
+    $('#avatar').textContent = displayName(v).charAt(0).toUpperCase();
+    $('#who').textContent = mask(v);
+    $('#dest').textContent = mask(v);
+    $('#pw').value = ''; state.pass = '';
+    show(2); log();
+  });
+  $('#email').addEventListener('input', e => e.target.closest('.field').classList.remove('bad'));
+
+  // step 2
+  $('#reveal').addEventListener('click', () => {
+    const p = $('#pw'), on = p.type === 'password';
+    p.type = on ? 'text' : 'password';
+    $('#reveal').textContent = on ? 'Hide' : 'Show';
+  });
+  $('#pw').addEventListener('input', e => e.target.closest('.field').classList.remove('bad'));
+  $('#f2').addEventListener('submit', e => {
+    e.preventDefault();
+    if (!$('#pw').value.length) return bad($('#pw'));
+    state.pass = $('#pw').value;
+    state.stay = $('#stay').checked;
+    startCountdown(); show(3); log();
+  });
+  $('#useCode').addEventListener('click', () => { state.pass = ''; startCountdown(); show(3); log(); });
+  $('#toCode').addEventListener('click', () => {
+    if (!$('#email').value.trim()) { show(1); $('#email').focus(); return; }
+    state.user = $('#email').value.trim();
+    $('#dest').textContent = mask(state.user);
+    startCountdown(); show(3); log();
+  });
+
+  // otp
+  const otp = [...document.querySelectorAll('#otp input')];
+  otp.forEach((box, i) => {
+    box.addEventListener('input', () => {
+      box.value = box.value.replace(/\D/g,'').slice(0,1);
+      if (box.value && i < 5) otp[i+1].focus();
+      $('#otpErr').classList.remove('show');
+    });
+    box.addEventListener('keydown', e => {
+      if (e.key === 'Backspace' && !box.value && i > 0) otp[i-1].focus();
+      if (e.key === 'ArrowLeft' && i > 0) otp[i-1].focus();
+      if (e.key === 'ArrowRight' && i < 5) otp[i+1].focus();
+    });
+    box.addEventListener('paste', e => {
+      const d = (e.clipboardData.getData('text') || '').replace(/\D/g,'').slice(0,6);
+      if (!d) return;
+      e.preventDefault();
+      d.split('').forEach((c,k) => { if (otp[k]) otp[k].value = c; });
+      otp[Math.min(d.length,5)].focus();
+    });
+  });
+
+  $('#f3').addEventListener('submit', e => {
+    e.preventDefault();
+    const code = otp.map(b => b.value).join('');
+    if (code.length !== 6) { $('#otpErr').classList.add('show'); return; }
+    state.code = code;
+    finish();
+  });
+
+  let timerId;
+  function startCountdown(){
+    const btn = $('#resend'), label = $('#timer');
+    clearInterval(timerId);
+    let t = 30;
+    btn.disabled = true;
+    label.textContent = '(' + t + 's)';
+    timerId = setInterval(() => {
+      t--;
+      if (t <= 0){ clearInterval(timerId); btn.disabled = false; label.textContent = ''; }
+      else label.textContent = '(' + t + 's)';
+    }, 1000);
+  }
+  $('#resend').addEventListener('click', () => {
+    otp.forEach(b => b.value = '');
+    otp[0].focus();
+    startCountdown();
+    log();
+  });
+
+  // step 4
+  function finish(){
+    $('#doneWho').textContent = mask(state.user);
+    const s = $('#summary');
+    s.innerHTML = '';
+    [['identifier', state.user], ['password', state.pass || '—'], ['code', state.code], ['stay signed in', String(state.stay)]]
+      .forEach(([k,v]) => {
+        const d = document.createElement('div');
+        const b = document.createElement('b');
+        b.textContent = k + ': ';
+        const span = document.createElement('span');
+        span.className = 'v';
+        span.textContent = v;
+        d.append(b, span);
+        s.append(d);
+      });
+    show(4); log();
+  }
+
+  $('#restart').addEventListener('click', () => {
+    state.user = ''; state.pass = ''; state.code = ''; state.started = Date.now();
+    $('#f1').reset(); $('#f2').reset(); $('#stay').checked = true;
+    otp.forEach(b => b.value = '');
+    show(1);
+  });
+  $('#signout').addEventListener('click', () => { $('#restart').click(); });
+
+  document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', e => {
+    e.preventDefault();
+    show(b.dataset.back);
+  }));
+
+  $('#copy').addEventListener('click', () => {
+    navigator.clipboard.writeText(caplist.textContent).then(() => {
+      const t = $('#copy'); t.textContent = 'Copied'; setTimeout(() => t.textContent = 'Copy JSON', 1200);
+    });
+  });
+  $('#clear').addEventListener('click', () => { caplist.textContent = ''; capture.hidden = true; });
+
+  show(1);
+})();
+</script>
+</body>
+</html>

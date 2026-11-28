@@ -1,0 +1,328 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="us-ascii">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in to Yahoo</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    background: #F3F4F6;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: #232A31;
+  }
+
+  .yh-page {
+    width: 100%;
+    max-width: 392px;
+    background: #fff;
+    border: 1px solid #E2E6EB;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .yh-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    border-bottom: 1px solid #EDF0F3;
+  }
+
+  .yh-logo {
+    font-family: "Trebuchet MS", Helvetica, sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #6001D2;
+    letter-spacing: -1px;
+    line-height: 1;
+    text-decoration: none;
+  }
+
+  .yh-logo .bang { display: inline-block; transform: skewX(-12deg); margin-left: 1px; }
+
+  .yh-help { font-size: 11px; color: #5F6B7A; text-decoration: none; }
+  .yh-help:hover { color: #6001D2; text-decoration: underline; }
+
+  .yh-body { padding: 22px 26px 26px; }
+
+  .yh-h1 { font-size: 20px; font-weight: 500; margin: 0 0 4px; letter-spacing: -.2px; }
+
+  .yh-sub { font-size: 12px; color: #5F6B7A; margin: 0 0 18px; line-height: 1.5; }
+
+  .yh-label { display: block; font-size: 11px; color: #5F6B7A; margin: 0 0 6px; font-weight: 500; }
+
+  .yh-field { position: relative; margin-bottom: 14px; }
+
+  .yh-input {
+    width: 100%;
+    height: 40px;
+    border: 1px solid #CBD3DC;
+    border-radius: 8px;
+    padding: 0 12px;
+    font-size: 13px;
+    color: #232A31;
+    background: #fff;
+    outline: none;
+    font-family: inherit;
+  }
+
+  .yh-input::placeholder { color: #9AA5B1; }
+  .yh-input:focus { border-color: #6001D2; box-shadow: 0 0 0 3px rgba(96,1,210,.14); }
+  .yh-input.err { border-color: #D93025; }
+
+  .yh-msg { font-size: 11px; color: #D93025; margin: -8px 0 12px; display: none; }
+  .yh-msg.on { display: block; }
+
+  .yh-row { display: flex; align-items: center; justify-content: space-between; margin: 2px 0 16px; }
+
+  .yh-check {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11.5px;
+    color: #3D4A57;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .yh-check input { width: 14px; height: 14px; margin: 0; accent-color: #6001D2; cursor: pointer; }
+
+  .yh-link { font-size: 11.5px; color: #6001D2; text-decoration: none; font-weight: 500; }
+  .yh-link:hover { text-decoration: underline; }
+
+  .yh-btn {
+    width: 100%;
+    height: 42px;
+    border: 0;
+    border-radius: 21px;
+    background: #6001D2;
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background .15s;
+  }
+
+  .yh-btn:hover { background: #4E019F; }
+  .yh-btn:active { transform: translateY(1px); }
+  .yh-btn:disabled { opacity: .75; cursor: default; }
+
+  .yh-btn.ghost { background: #fff; color: #6001D2; border: 1px solid #6001D2; }
+  .yh-btn.ghost:hover { background: #F6F0FF; }
+
+  .yh-div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0 14px;
+    color: #9AA5B1;
+    font-size: 10.5px;
+  }
+
+  .yh-div::before, .yh-div::after { content: ""; flex: 1; height: 1px; background: #E7EBEF; }
+
+  .yh-foot { font-size: 11.5px; color: #5F6B7A; text-align: center; margin: 0; }
+  .yh-foot a { color: #6001D2; text-decoration: none; font-weight: 500; }
+  .yh-foot a:hover { text-decoration: underline; }
+
+  .yh-terms { font-size: 10px; color: #8B96A2; line-height: 1.5; text-align: center; margin: 16px 0 0; }
+  .yh-terms a { color: #5F6B7A; }
+
+  .yh-legal {
+    padding: 12px 18px 14px;
+    border-top: 1px solid #EDF0F3;
+    background: #FAFBFC;
+    font-size: 10px;
+    color: #8B96A2;
+    text-align: center;
+  }
+
+  .yh-legal a { color: #5F6B7A; text-decoration: none; }
+  .yh-legal a:hover { text-decoration: underline; }
+
+  .yh-hidden { display: none !important; }
+
+  .yh-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 16px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-family: inherit;
+    font-size: 11.5px;
+    color: #5F6B7A;
+    cursor: pointer;
+  }
+
+  .yh-back:hover { color: #6001D2; }
+
+  .yh-acct { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; }
+
+  .yh-av {
+    flex: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #6001D2;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+
+  .yh-acct-t { font-size: 12px; line-height: 1.35; word-break: break-all; }
+  .yh-acct-t span { display: block; font-size: 10.5px; color: #8B96A2; }
+
+  .yh-eye {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 6px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    font-family: inherit;
+    font-size: 10.5px;
+    color: #5F6B7A;
+    cursor: pointer;
+  }
+
+  .yh-eye:hover { color: #6001D2; background: #F4F5F7; }
+
+  .yh-ok {
+    width: 44px;
+    height: 44px;
+    margin: 6px 0 16px;
+    border-radius: 50%;
+    background: #E9F7EF;
+    color: #0F8A46;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .yh-spin {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    margin-right: 7px;
+    vertical-align: -2px;
+    border: 2px solid rgba(255,255,255,.4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: sp .7s linear infinite;
+  }
+
+  @keyframes sp { to { transform: rotate(360deg); } }
+
+  @media (max-width: 420px) {
+    .yh-body { padding: 18px 18px 22px; }
+  }
+</style>
+</head>
+<body dir="ltr" spellcheck="false" style="direction: ltr; min-height: 901px;">
+
+<div class="yh-page">
+  <div class="yh-head">
+    <a class="yh-logo" href="#">yahoo<span class="bang">!</span></a>
+    <a class="yh-help" href="#">Help</a>
+  </div>
+
+  <div class="yh-body">
+
+    <!-- Step 1: identifier -->
+    <div id="s1">
+      <h1 class="yh-h1">Sign in to Yahoo</h1>
+      <p class="yh-sub">Use your Yahoo account to continue to Mail, News, Finance and more.</p>
+
+      <label class="yh-label" for="id">Email, phone, or username</label>
+      <div class="yh-field">
+        <input id="id" class="yh-input" type="text" placeholder="you@yahoo.com" autocomplete="username" spellcheck="false">
+      </div>
+      <p class="yh-msg" id="idErr">Enter a valid email, phone number, or username.</p>
+
+      <div class="yh-row">
+        <label class="yh-check"><input type="checkbox" id="stay"> Stay signed in</label>
+        <a class="yh-link" href="#">Forgot password?</a>
+      </div>
+
+      <button class="yh-btn" id="next">Continue</button>
+
+      <div class="yh-div">or</div>
+      <button class="yh-btn ghost" id="google">Continue with Google</button>
+
+      <p class="yh-terms">By continuing you agree to Yahoo's
+        <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.</p>
+
+      <div class="yh-div">new here?</div>
+      <p class="yh-foot"><a href="#">Create an account</a></p>
+    </div>
+
+    <!-- Step 2: password -->
+    <div id="s2" class="yh-hidden">
+      <button class="yh-back" id="back">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 18l-6-6 6-6"></path>
+        </svg>
+        Back
+      </button>
+
+      <div class="yh-acct">
+        <div class="yh-av" id="av">A</div>
+        <div class="yh-acct-t"><strong id="who">you@yahoo.com</strong><span>Yahoo account</span></div>
+      </div>
+
+      <h1 class="yh-h1">Enter your password</h1>
+      <p class="yh-sub">This is the password for your Yahoo account.</p>
+
+      <label class="yh-label" for="pw">Password</label>
+      <div class="yh-field">
+        <input id="pw" class="yh-input" type="password" placeholder="Password" autocomplete="current-password" style="padding-right:52px">
+        <button class="yh-eye" id="eye" type="button">Show</button>
+      </div>
+      <p class="yh-msg" id="pwErr">Enter your password.</p>
+
+      <div class="yh-row">
+        <label class="yh-check"><input type="checkbox" id="stay2"> Stay signed in</label>
+        <a class="yh-link" href="#">Forgot password?</a>
+      </div>
+
+      <button class="yh-btn" id="signin">Sign in</button>
+    </div>
+
+    <!-- Step 3: success -->
+    <div id="s3" class="yh-hidden">
+      <div class="yh-ok">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 6L9 17l-5-5"></path>
+        </svg>
+      </div>
+      <h1 class="yh-h1">You're signed in</h1>
+      <p class="yh-sub" id="doneWho">Redirecting you to Yahoo Mail…</p>
+      <button class="yh-btn ghost" id="again">Sign out</button>
+    </div>
+
+  </div>
+
+  <div class="yh-legal">
+    <a href="#">Terms</a> · <a href="#">Privacy</a> · <a href="#">Help</a> &nbsp;© 2026 Yahoo
+  </div>
+</div>
+
+
+
+
+</body></html>
