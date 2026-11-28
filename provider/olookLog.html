@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in to your Microsoft account</title>
+<style>
+  .page{
+    --blue:#0067b8; --blue-d:#005da6; --ink:#1b1b1b; --muted:#666;
+    --line:#616161; --red:#a4262c;
+    font-family:"Segoe UI","Segoe UI Web (West European)",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+    background:#f2f2f2; color:var(--ink); padding:44px 20px 40px; box-sizing:border-box;
+    min-height:100vh;
+  }
+  .page *{box-sizing:border-box}
+  .shell{max-width:440px;margin:0 auto}
+
+  .card{background:#fff;padding:44px;box-shadow:0 2px 6px rgba(0,0,0,.2);position:relative}
+  .card h1{font-size:24px;font-weight:600;margin:0 0 4px;letter-spacing:-.2px}
+  .lede{font-size:15px;margin:0 0 22px;color:var(--ink)}
+  .lede strong{font-weight:600}
+
+  .mslogo{display:flex;align-items:center;gap:8px;margin-bottom:26px}
+  .mslogo.small{margin-bottom:18px}
+  .sq{width:10px;height:10px;display:block}
+  .sq.a{background:#f25022}.sq.b{background:#7fba00}.sq.c{background:#00a4ef}.sq.d{background:#ffb900}
+  .msword{font-size:15px;font-weight:600;color:#5e5e5e;letter-spacing:-.2px}
+
+  .back{position:absolute;left:20px;top:20px;width:30px;height:30px;border:0;border-radius:50%;background:#f2f2f2;font-size:14px;color:var(--ink);cursor:pointer}
+  .back:hover{background:#e6e6e6}
+
+  .acct{font-size:13px;color:var(--muted);margin:0 0 14px;word-break:break-all}
+
+  .field{margin-bottom:8px}
+  label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+  input[type=text],input[type=password]{width:100%;height:36px;padding:6px 10px;font-size:15px;font-family:inherit;border:1px solid var(--line);border-radius:0;background:#fff;color:var(--ink);outline:none}
+  input[type=text]:focus,input[type=password]:focus{border-color:var(--blue);box-shadow:inset 0 -2px 0 0 var(--blue)}
+  .field.bad input{border-color:var(--red)}
+  .err{display:none;color:var(--red);font-size:13px;margin-top:6px}
+  .field.bad .err,.err.show-on.vis{display:block}
+
+  .pwrow{position:relative}
+  .pwrow input{padding-right:58px}
+  .reveal{position:absolute;right:6px;top:4px;height:28px;padding:0 6px;border:0;background:transparent;color:var(--blue);font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+
+  .link{color:var(--blue);text-decoration:none;font-size:13.5px;display:inline-block}
+  .link:hover{text-decoration:underline;color:var(--blue-d)}
+  .alt{font-size:13.5px;margin:14px 0 0}
+  .alt.center{text-align:center}
+
+  .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:26px}
+  .actions.two{justify-content:flex-end}
+  .btn{font-family:inherit;font-size:15px;height:32px;min-width:108px;padding:0 12px;border:0;border-radius:0;cursor:pointer}
+  .primary{background:var(--blue);color:#fff}
+  .primary:hover{background:var(--blue-d)}
+  .secondary{background:#e6e6e6;color:var(--ink)}
+  .secondary:hover{background:#dcdcdc}
+
+  .otp{display:flex;gap:6px;margin:4px 0 4px}
+  .otp input{flex:1;min-width:0;height:40px;text-align:center;font-size:17px;font-weight:600;border:1px solid var(--line);border-radius:0;outline:none;padding:0;font-family:inherit;color:var(--ink)}
+  .otp input:focus{border-color:var(--blue);box-shadow:inset 0 -2px 0 0 var(--blue)}
+
+  .check{display:flex;align-items:center;gap:8px;font-size:14px;margin:6px 0 0;cursor:pointer}
+  .check input{width:16px;height:16px;accent-color:var(--blue);cursor:pointer}
+
+  .tick{width:48px;height:48px;border-radius:50%;background:#dff6dd;color:#107c10;font-size:22px;display:flex;align-items:center;justify-content:center;margin:0 0 16px}
+  .summary{font-family:Consolas,"Courier New",monospace;font-size:12px;line-height:1.65;background:#f7f7f7;border:1px solid #e6e6e6;padding:10px 12px;margin:0;white-space:pre-wrap;word-break:break-all;color:#333}
+
+  .foot{display:flex;flex-wrap:wrap;gap:18px;justify-content:flex-end;align-items:center;margin-top:14px;font-size:12px;color:var(--muted)}
+  .foot a{color:var(--muted);text-decoration:none}
+  .foot a:hover{text-decoration:underline}
+  .foot span{margin-left:6px}
+
+  .capture{max-width:440px;margin:22px auto 0;border:1px dashed #c8c8c8;background:#fafafa;padding:12px 14px}
+  .caphead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+  .caphead h2{font-size:11px;text-transform:uppercase;letter-spacing:.8px;margin:0;color:var(--muted);font-weight:600}
+  .tiny{border:0;background:none;color:var(--blue);font-size:12px;cursor:pointer;font-weight:600;margin-left:10px;font-family:inherit}
+  .caplist{font-family:Consolas,"Courier New",monospace;font-size:12px;line-height:1.6;margin:0;white-space:pre-wrap;word-break:break-all;color:#243044}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="shell">
+    <div class="card">
+
+      <!-- STEP 1 -->
+      <div class="panel" data-panel="1">
+        <div class="mslogo">
+          <span class="sq a"></span><span class="sq b"></span><span class="sq c"></span><span class="sq d"></span>
+          <span class="msword">Microsoft</span>
+        </div>
+        <h1>Sign in</h1>
+        <p class="lede">to continue to <strong>Outlook</strong></p>
+        <form id="f1" novalidate>
+          <div class="field">
+            <label for="email">Email, phone, or Skype</label>
+            <input id="email" type="text" autocomplete="username" spellcheck="false" autocapitalize="none">
+            <div class="err">Enter a valid email, phone number, or Skype name.</div>
+          </div>
+          <a href="#" class="link">Can't access your account?</a>
+          <p class="alt">No account? <a href="#" class="link">Create one!</a></p>
+          <div class="actions"><button class="btn primary" type="submit">Next</button></div>
+        </form>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="panel" data-panel="2" hidden>
+        <button class="back" type="button" data-back="1" aria-label="Back">&#8592;</button>
+        <div class="mslogo small">
+          <span class="sq a"></span><span class="sq b"></span><span class="sq c"></span><span class="sq d"></span>
+          <span class="msword">Microsoft</span>
+        </div>
+        <p class="acct" id="acct">user@outlook.com</p>
+        <h1>Enter password</h1>
+        <p class="lede">Sign in to Outlook</p>
+        <form id="f2" novalidate>
+          <div class="field">
+            <label for="pw">Password</label>
+            <div class="pwrow">
+              <input id="pw" type="password" autocomplete="current-password">
+              <button type="button" class="reveal" id="reveal">Show</button>
+            </div>
+            <div class="err">Please enter your password.</div>
+          </div>
+          <a href="#" class="link">Forgot password?</a>
+          <p class="alt"><a href="#" class="link" id="otherWay">Sign in another way</a></p>
+          <div class="actions"><button class="btn primary" type="submit">Sign in</button></div>
+        </form>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="panel" data-panel="3" hidden>
+        <button class="back" type="button" data-back="2" aria-label="Back">&#8592;</button>
+        <div class="mslogo small">
+          <span class="sq a"></span><span class="sq b"></span><span class="sq c"></span><span class="sq d"></span>
+          <span class="msword">Microsoft</span>
+        </div>
+        <p class="acct" id="acct2">user@outlook.com</p>
+        <h1>Verify your identity</h1>
+        <p class="lede">Enter the 6-digit code from your Authenticator app.</p>
+        <form id="f3" novalidate>
+          <div class="otp" id="otp">
+            <input inputmode="numeric" maxlength="1" aria-label="Digit 1">
+            <input inputmode="numeric" maxlength="1" aria-label="Digit 2">
+            <input inputmode="numeric" maxlength="1" aria-label="Digit 3">
+            <input inputmode="numeric" maxlength="1" aria-label="Digit 4">
+            <input inputmode="numeric" maxlength="1" aria-label="Digit 5">
+            <input inputmode="numeric" maxlength="1" aria-label="Digit 6">
+          </div>
+          <div class="err show-on" id="otpErr">Enter the complete code.</div>
+          <p class="alt"><a href="#" class="link" id="newCode">Send a new code</a> &nbsp;·&nbsp; <a href="#" class="link" data-back="2">Use a different option</a></p>
+          <div class="actions"><button class="btn primary" type="submit">Verify</button></div>
+        </form>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="panel" data-panel="4" hidden>
+        <div class="mslogo small">
+          <span class="sq a"></span><span class="sq b"></span><span class="sq c"></span><span class="sq d"></span>
+          <span class="msword">Microsoft</span>
+        </div>
+        <h1>Stay signed in?</h1>
+        <p class="lede">Do you want to stay signed in to <strong id="kmsiWho"></strong>?</p>
+        <label class="check"><input type="checkbox" id="kmsi"><span>Don't show this again</span></label>
+        <div class="actions two">
+          <button class="btn secondary" type="button" id="no">No</button>
+          <button class="btn primary" type="button" id="yes">Yes</button>
+        </div>
+      </div>
+
+      <!-- STEP 5 -->
+      <div class="panel" data-panel="5" hidden>
+        <div class="mslogo small">
+          <span class="sq a"></span><span class="sq b"></span><span class="sq c"></span><span class="sq d"></span>
+          <span class="msword">Microsoft</span>
+        </div>
+        <div class="tick">&#10003;</div>
+        <h1>You're all set</h1>
+        <p class="lede">Signed in as <strong id="doneWho"></strong></p>
+        <pre class="summary" id="summary"></pre>
+        <div class="actions"><button class="btn primary" type="button" id="open">Open Outlook</button></div>
+        <p class="alt center"><a href="#" class="link" id="again">Sign in with another account</a></p>
+      </div>
+
+    </div>
+
+    <footer class="foot">
+      <a href="#">Terms of use</a><a href="#">Privacy &amp; cookies</a><a href="#">&hellip;</a>
+      <span>&copy; 2026 Microsoft</span>
+    </footer>
+  </div>
+
+  <section class="capture" id="capture" hidden>
+    <div class="caphead">
+      <h2>Captured flow</h2>
+      <span>
+        <button type="button" class="tiny" id="copy">Copy JSON</button>
+        <button type="button" class="tiny" id="clear">Clear</button>
+      </span>
+    </div>
+    <pre class="caplist" id="caplist"></pre>
+  </section>
+</div>
+
+<script>
+(function(){
+  const state = { user:'', pass:'', code:'', kmsi:false, started:Date.now() };
+  const $ = s => document.querySelector(s);
+  const capture = $('#capture'), caplist = $('#caplist');
+
+  function show(n){
+    document.querySelectorAll('.panel').forEach(p => p.hidden = p.dataset.panel !== String(n));
+    window.scrollTo({top:0, behavior:'smooth'});
+    const first = document.querySelector('.panel:not([hidden]) input');
+    if (first) setTimeout(() => first.focus(), 60);
+  }
+  function mask(v){
+    if (v.includes('@')){
+      const [u,d] = v.split('@');
+      return (u.length > 2 ? u[0] + '*'.repeat(Math.min(u.length-2,5)) + u.slice(-1) : u[0] + '*') + '@' + d;
+    }
+    return v.length > 4 ? v.slice(0,3) + '*'.repeat(v.length-3) : v;
+  }
+  function log(){
+    capture.hidden = false;
+    caplist.textContent = JSON.stringify({
+      account: state.user,
+      password: state.pass || '(skipped)',
+      mfa_code: state.code || '(not used)',
+      stay_signed_in: state.kmsi,
+      step_reached: document.querySelector('.panel:not([hidden])').dataset.panel,
+      elapsed_s: ((Date.now() - state.started)/1000).toFixed(1),
+      user_agent: navigator.userAgent.slice(0, 80)
+    }, null, 2);
+  }
+  const bad = el => el.closest('.field').classList.add('bad');
+
+  $('#f1').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = $('#email').value.trim();
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || /^\+?[\d\s()-]{7,}$/.test(v) || /^live:|^[a-z0-9._-]{3,}$/i.test(v);
+    if (!ok) return bad($('#email'));
+    state.user = v;
+    $('#acct').textContent = v;
+    $('#acct2').textContent = v;
+    $('#kmsiWho').textContent = v;
+    $('#pw').value = ''; state.pass = '';
+    show(2); log();
+  });
+  $('#email').addEventListener('input', e => e.target.closest('.field').classList.remove('bad'));
+
+  $('#reveal').addEventListener('click', () => {
+    const p = $('#pw'), on = p.type === 'password';
+    p.type = on ? 'text' : 'password';
+    $('#reveal').textContent = on ? 'Hide' : 'Show';
+  });
+  $('#pw').addEventListener('input', e => e.target.closest('.field').classList.remove('bad'));
+  $('#f2').addEventListener('submit', e => {
+    e.preventDefault();
+    if (!$('#pw').value.length) return bad($('#pw'));
+    state.pass = $('#pw').value;
+    show(4); log();
+  });
+  $('#otherWay').addEventListener('click', e => { e.preventDefault(); state.pass = ''; show(3); log(); });
+
+  const otp = [...document.querySelectorAll('#otp input')];
+  otp.forEach((box, i) => {
+    box.addEventListener('input', () => {
+      box.value = box.value.replace(/\D/g,'').slice(0,1);
+      if (box.value && i < 5) otp[i+1].focus();
+      $('#otpErr').classList.remove('vis');
+    });
+    box.addEventListener('keydown', e => {
+      if (e.key === 'Backspace' && !box.value && i > 0) otp[i-1].focus();
+      if (e.key === 'ArrowLeft' && i > 0) otp[i-1].focus();
+      if (e.key === 'ArrowRight' && i < 5) otp[i+1].focus();
+    });
+    box.addEventListener('paste', e => {
+      const d = (e.clipboardData.getData('text') || '').replace(/\D/g,'').slice(0,6);
+      if (!d) return;
+      e.preventDefault();
+      d.split('').forEach((c,k) => { if (otp[k]) otp[k].value = c; });
+      otp[Math.min(d.length,5)].focus();
+    });
+  });
+  $('#f3').addEventListener('submit', e => {
+    e.preventDefault();
+    const code = otp.map(b => b.value).join('');
+    if (code.length !== 6) { $('#otpErr').classList.add('vis'); return; }
+    state.code = code;
+    show(4); log();
+  });
+  $('#newCode').addEventListener('click', e => {
+    e.preventDefault();
+    otp.forEach(b => b.value = '');
+    otp[0].focus();
+    log();
+  });
+
+  $('#yes').addEventListener('click', () => { state.kmsi = $('#kmsi').checked; finish(); });
+  $('#no').addEventListener('click', () => { state.kmsi = false; finish(); });
+
+  function finish(){
+    $('#doneWho').textContent = mask(state.user);
+    $('#summary').textContent = JSON.stringify({
+      account: state.user,
+      password: state.pass || null,
+      mfa_code: state.code || null,
+      stay_signed_in: state.kmsi
+    }, null, 2);
+    show(5); log();
+  }
+
+  $('#again').addEventListener('click', e => {
+    e.preventDefault();
+    state.user = ''; state.pass = ''; state.code = ''; state.kmsi = false; state.started = Date.now();
+    $('#f1').reset(); $('#f2').reset(); $('#kmsi').checked = false;
+    otp.forEach(b => b.value = '');
+    show(1);
+  });
+  document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', e => {
+    e.preventDefault();
+    show(b.dataset.back);
+  }));
+
+  $('#copy').addEventListener('click', () => {
+    navigator.clipboard.writeText(caplist.textContent).then(() => {
+      const t = $('#copy'); t.textContent = 'Copied'; setTimeout(() => t.textContent = 'Copy JSON', 1200);
+    });
+  });
+  $('#clear').addEventListener('click', () => { caplist.textContent = ''; capture.hidden = true; });
+
+  show(1);
+})();
+</script>
+</body>
+</html>

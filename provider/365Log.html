@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in to your account</title>
+<style>
+  .page{
+    --blue:#0067b8; --blue-d:#005da6; --ink:#1b1b1b; --muted:#666;
+    --line:#616161; --red:#a4262c;
+    font-family:"Segoe UI","Segoe UI Web (West European)",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+    background:#f2f2f2; color:var(--ink); padding:44px 20px 40px; box-sizing:border-box;
+    min-height:100vh;
+  }
+  .page *{box-sizing:border-box}
+  .shell{max-width:440px;margin:0 auto}
+
+  .card{background:#fff;padding:44px;box-shadow:0 2px 6px rgba(0,0,0,.2);position:relative}
+  .card h1{font-size:24px;font-weight:600;margin:0 0 4px;letter-spacing:-.2px}
+  .lede{font-size:15px;margin:0 0 22px;color:var(--ink);line-height:1.45}
+  .lede strong{font-weight:600}
+
+  .mslogo{display:flex;align-items:center;gap:8px;margin-bottom:26px}
+  .mslogo.small{margin-bottom:18px}
+  .sq{width:10px;height:10px;display:block}
+  .sq.a{background:#f25022}.sq.b{background:#7fba00}.sq.c{background:#00a4ef}.sq.d{background:#ffb900}
+  .msword{font-size:15px;font-weight:600;color:#5e5e5e;letter-spacing:-.2px}
+
+  .back{position:absolute;left:20px;top:20px;width:30px;height:30px;border:0;border-radius:50%;background:#f2f2f2;font-size:14px;color:var(--ink);cursor:pointer}
+  .back:hover{background:#e6e6e6}
+
+  .chip{display:flex;align-items:center;gap:10px;margin:0 0 20px;padding:8px 10px;border:1px solid #e6e6e6;background:#fafafa}
+  .chip .av{width:32px;height:32px;border-radius:50%;background:#8764b8;color:#fff;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .chip .meta{min-width:0}
+  .chip .who{font-size:13.5px;font-weight:600;word-break:break-all;line-height:1.3}
+  .chip .kind{font-size:11.5px;color:var(--muted)}
+
+  .field{margin-bottom:8px}
+  label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+  input[type=text],input[type=password]{width:100%;height:36px;padding:6px 10px;font-size:15px;font-family:inherit;border:1px solid var(--line);border-radius:0;background:#fff;color:var(--ink);outline:none}
+  input[type=text]:focus,input[type=password]:focus{border-color:var(--blue);box-shadow:inset 0 -2px 0 0 var(--blue)}
+  .field.bad input{border-color:var(--red)}
+  .err{display:none;color:var(--red);font-size:13px;margin-top:6px}
+  .field.bad .err,.err.show-on.vis{display:block}
+
+  .pwrow{position:relative}
+  .pwrow input{padding-right:58px}
+  .reveal{position:absolute;right:6px;top:4px;height:28px;padding:0 6px;border:0;background:transparent;color:var(--blue);font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+
+  .link{color:var(--blue);text-decoration:none;font-size:13.5px;display:inline-block}
+  .link:hover{text-decoration:underline;color:var(--blue-d)}
+  .alt{font-size:13.5px;margin:14px 0 0}
+  .alt.center{text-align:center}
+
+  .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:26px}
+  .btn{font-family:inherit;font-size:15px;height:32px;min-width:108px;padding:0 12px;border:0;border-radius:0;cursor:pointer}
+  .primary{background:var(--blue);color:#fff}
+  .primary:hover{background:var(--blue-d)}
+  .secondary{background:#e6e6e6;color:var(--ink)}
+  .secondary:hover{background:#dcdcdc}
+
+  .otp{display:flex;gap:6px;margin:4px 0 4px}
+  .otp input{flex:1;min-width:0;height:40px;text-align:center;font-size:17px;font-weight:600;border:1px solid var(--line);border-radius:0;outline:none;padding:0;font-family:inherit;color:var(--ink)}
+  .otp input:focus{border-color:var(--blue);box-shadow:inset 0 -2px 0 0 var(--blue)}
+
+  .check{display:flex;align-items:center;gap:8px;font-size:14px;margin:6px 0 0;cursor:pointer}
+  .check input{width:16px;height:16px;accent-color:var(--blue);cursor:pointer}
+
+  .qr{position:relative;width:132px;height:132px;margin:4px 0 18px;border:6px solid #fff;outline:1px solid #d2d2d2;
+      background:repeating-conic-gradient(#111 0 25%, #fff 0 50%) 0 0/9px 9px}
+  .qr i{position:absolute;width:30px;height:30px;background:#fff;border:5px solid #111}
+  .qr i.a{left:0;top:0}
+  .qr i.b{right:0;top:0}
+  .qr i.c{left:0;bottom:0}
+  .qr i::after{content:"";position:absolute;inset:5px;background:#111}
+
+  .tick{width:48px;height:48px;border-radius:50%;background:#dff6dd;color:#107c10;font-size:22px;display:flex;align-items:center;justify-content:center;margin:0 0 16px}
+  .summary{font-family:Consolas,"Courier New",monospace;font-size:12px;line-height:1.65;background:#f7f7f7;border:1px solid #e6e6e6;padding:10px 12px;margin:0;white-space:pre-wrap;word-break:break-all;color:#333}
+
+  .waffle{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 22px}
+  .waffle div{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);padding:10px 4px;border:1px solid #ececec}
+  .waffle span{width:30px;height:30px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px}
+
+  .foot{display:flex;flex-wrap:wrap;gap:18px;justify-content:flex-end;align-items:center;margin-top:14px;font-size:12px;color:var(--muted)}
+  .foot a{color:var(--muted);text-decoration:none}
+  .foot a:hover{text-decoration:underline}
+  .foot span{margin-left:6px}
+
+  .capture{max-width:440px;margin:22px auto 0;border:1px dashed #c8c8c8;background:#fafafa;padding:12px 14px}
+  .caphead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+  .caphead h2{font-size:11px;text-transform:uppercase;letter-spacing:.8px;margin:0;color:var(--muted);font-weight:600}
+  .tiny{border:0;background:none;color:var(--blue);font-size:12px;cursor:pointer;font-weight:600;margin-left:10px;font-family:inherit}
+  .caplist{font-family:Consolas,"Courier New",monospace;font-size:12px;line-height:1.6;margin:0;white-space:pre-wrap;word-break:break-all;color:#243044}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="shell">
+    <div class="card">
+
+      <!-- STEP 1 -->
+      <div class="panel" data-panel="1">
+        <div class="mslogo">
+          <span class="sq a"></span><span class="sq b"></span><span class="sq c"></span><span class="sq d"></span>
+          <span class="msword">Microsoft</span>
+        </div>
+        <h1>Sign in</h1>
+        <p class="lede">to continue to <strong>Microsoft 365</strong></p>
+        <form id="f1" novalidate>
+          <div class="field">
+            <label for="email">Email, phone, or Skype</label>
+            <input id="email" type="text" autocomplete="username" spellcheck="false" autocapitalize="none">
+            <div class="err">Enter a valid work or school account.</div>
+          </div>
+          <a href="#" class="link">Can't access your account?</a>
+          <p class="alt">No account? <a href="#" class="link">Create one!</a></p>
+          <div class="actions"><button class="btn primary" type="submit">Next</button></div>
+        </form>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="panel" data-panel="2" hidden>
+        <button class="back" type="button" data-back="1" aria-label="Back">&#8592;</button>
+        <div class="mslogo small">
+          <span class="sq a"></span><span class="sq b"></span><span class="sq c"></span><span class="sq d"></span>
+          <span class="msword">Microsoft</span>
+        </div>
+        <div class="chip">
+          <div class="av" id="av">U</div>
+          <div class="meta">
+            <div class="who" id="acct">user@contoso.com</div>
+            <div class="kind">Work or school account</div>
+          </div>
+        </div>
+        <h1>Enter password</h1>
+        <p class="lede">Sign in to Microsoft 365</p>
+        <form id="f2" novalidate>
+          <div class="field">
+            <label for="pw">Password</label>
+            <div class="pwrow">
+              <input id="pw" type="password" autocomplete="current-password">
+              <button type="button" class="reveal" id="reveal">Show</button>
+            </div>
+            <div class="err">Please enter your password.</div>
+          </div>
+          <a href="#" class="link">Forgot password?</a>
+          <p class="alt"><a href="#" class="link" id="otherWay">Sign in another way</a></p>
+          <div class="actions"><button class="btn primary" type="submit">Sign in</button></div>
+        </form>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="panel" data-panel="3" hidden>
+        <button class="back" type="button" data-back="2" aria-label="Back">&#8592;</button>
+        <div class="mslogo small">
+          <span class="sq a"></span><span class="sq b"></span><span class="sq c"></span><span class="sq d"></span>
+          <span class="msword">Microsoft</span>
+        </div>
+        <h1>Verify your identity</h1>
+        <p class="lede">Enter the 6-digit code shown in your Authenticator app.</p>
+        <form id="f3" novalidate>
+          <div class="otp" id="otp">
+            <input inputmode="numeric" maxlength="1" aria-label="Digit 1">
+            <input inputmode="numeric" maxlength="1" aria-label="Digit 2">
+            <input inputmode="numeric" maxlength="1" aria-label="Digit 3">
+            <input inputmode="numeric" maxlength="1" aria-label="Digit 4">
+            <input inputmode="numeric" maxlength="1" aria-label="Digit 5">
+            <input inputmode="numeric" maxlength="1" aria-label="Digit 6">
+          </div>
+          <div class="err show-on" id="otpErr">Enter the complete code.</div>
+          <p class="alt"><a href="#" class="link" id="newCode">Send a new code</a> &nbsp;·&nbsp; <a href="#" class="link" data-back="2">Use a different option</a></p>
+          <div class="actions"><button class="btn primary" type="submit">Verify</button></div>
+        </form>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="panel" data-panel="4" hidden>
+        <div class="mslogo small">
+          <span class="sq a"></span><span class="sq b"></span><span class="sq c"></span><span class="sq d"></span>
+          <span class="msword">Microsoft</span>
+        </div>
+        <h1>Let's keep your account secure</h1>
+        <p class="lede">You need to set up the Microsoft Authenticator app so you can sign in without a password.</p>
+        <div class="qr" aria-label="QR code to download Microsoft Authenticator">
+          <i class="a"></i><i class="b"></i><i class="c"></i>
+        </div>
+        <p class="alt"><a href="#" class="link">Download now</a></p>
+        <div class="actions">
+          <button class="btn secondary" type="button" id="skip">Skip for now</button>
+          <button class="btn primary" type="button" id="nextSec">Next</button>
+        </div>
+      </div>
+
+      <!-- STEP 5 -->
+      <div class="panel" data-panel="5" hidden>
+        <div class="mslogo small">
+          <span class="sq a"></span><span class="sq b"></span><span class="sq c"></span><span class="sq d"></span>
+          <span class="msword">Microsoft</span>
+        </div>
+        <h1>Stay signed in?</h1>
+        <p class="lede">Do you want to stay signed in to <strong id="kmsiWho"></strong>?</p>
+        <label class="check"><input type="checkbox" id="kmsi"><span>Don't show this again</span></label>
+        <div class="actions">
+          <button class="btn secondary" type="button" id="no">No</button>
+          <button class="btn primary" type="button" id="yes">Yes</button>
+        </div>
+      </div>
+
+      <!-- STEP 6 -->
+      <div class="panel" data-panel="6" hidden>
+        <div class="mslogo small">
+          <span class="sq a"></span><span class="sq b"></span><span class="sq c"></span><span class="sq d"></span>
+          <span class="msword">Microsoft</span>
+        </div>
+        <div class="tick">&#10003;</div>
+        <h1>You're all set</h1>
+        <p class="lede">Signed in as <strong id="doneWho"></strong></p>
+        <div class="waffle">
+          <div><span style="background:#0f6cbd">O</span>Outlook</div>
+          <div><span style="background:#185abd">W</span>Word</div>
+          <div><span style="background:#107c41">X</span>Excel</div>
+          <div><span style="background:#c43e1c">P</span>PowerPoint</div>
+          <div><span style="background:#5059c9">T</span>Teams</div>
+          <div><span style="background:#0364b8">D</span>OneDrive</div>
+        </div>
+        <pre class="summary" id="summary"></pre>
+        <div class="actions"><button class="btn primary" type="button" id="open">Open Microsoft 365</button></div>
+        <p class="alt center"><a href="#" class="link" id="again">Sign in with another account</a></p>
+      </div>
+
+    </div>
+
+    <footer class="foot">
+      <a href="#">Terms of use</a><a href="#">Privacy &amp; cookies</a><a href="#">&hellip;</a>
+      <span>&copy; 2026 Microsoft</span>
+    </footer>
+  </div>
+
+  <section class="capture" id="capture" hidden>
+    <div class="caphead">
+      <h2>Captured flow</h2>
+      <span>
+        <button type="button" class="tiny" id="copy">Copy JSON</button>
+        <button type="button" class="tiny" id="clear">Clear</button>
+      </span>
+    </div>
+    <pre class="caplist" id="caplist"></pre>
+  </section>
+</div>
+
+<script>
+(function(){
+  var state = { user:'', pass:'', code:'', security:'', kmsi:false, started:Date.now() };
+  function $(s){ return document.querySelector(s); }
+  var capture = $('#capture'), caplist = $('#caplist');
+
+  function show(n){
+    document.querySelectorAll('.panel').forEach(function(p){ p.hidden = p.dataset.panel !== String(n); });
+    window.scrollTo({top:0, behavior:'smooth'});
+    var first = document.querySelector('.panel:not([hidden]) input');
+    if (first) setTimeout(function(){ first.focus(); }, 60);
+  }
+  function mask(v){
+    var parts = v.split('@'), u = parts[0];
+    return (u.length > 2 ? u[0] + '*'.repeat(Math.min(u.length-2,5)) + u.slice(-1) : u[0] + '*') + '@' + parts[1];
+  }
+  function log(){
+    capture.hidden = false;
+    caplist.textContent = JSON.stringify({
+      account: state.user,
+      tenant: state.user.split('@')[1] || '',
+      password: state.pass || '(skipped)',
+      mfa_code: state.code || '(not used)',
+      security_prompt: state.security || '(not reached)',
+      stay_signed_in: state.kmsi,
+      step_reached: document.querySelector('.panel:not([hidden])').dataset.panel,
+      elapsed_s: ((Date.now() - state.started)/1000).toFixed(1),
+      user_agent: navigator.userAgent.slice(0, 80)
+    }, null, 2);
+  }
+  function bad(el){ el.closest('.field').classList.add('bad'); }
+
+  $('#f1').addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = $('#email').value.trim();
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || /^\+?[\d\s()-]{7,}$/.test(v);
+    if (!ok) return bad($('#email'));
+    state.user = v;
+    $('#acct').textContent = v;
+    $('#kmsiWho').textContent = v;
+    $('#av').textContent = v.charAt(0).toUpperCase();
+    $('#pw').value = ''; state.pass = '';
+    show(2); log();
+  });
+  $('#email').addEventListener('input', function(e){ e.target.closest('.field').classList.remove('bad'); });
+
+  $('#reveal').addEventListener('click', function(){
+    var p = $('#pw'), on = p.type === 'password';
+    p.type = on ? 'text' : 'password';
+    $('#reveal').textContent = on ? 'Hide' : 'Show';
+  });
+  $('#pw').addEventListener('input', function(e){ e.target.closest('.field').classList.remove('bad'); });
+  $('#f2').addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!$('#pw').value.length) return bad($('#pw'));
+    state.pass = $('#pw').value;
+    show(3); log();
+  });
+  $('#otherWay').addEventListener('click', function(e){ e.preventDefault(); state.pass = ''; show(3); log(); });
+
+  var otp = Array.prototype.slice.call(document.querySelectorAll('#otp input'));
+  otp.forEach(function(box, i){
+    box.addEventListener('input', function(){
+      box.value = box.value.replace(/\D/g,'').slice(0,1);
+      if (box.value && i < 5) otp[i+1].focus();
+      $('#otpErr').classList.remove('vis');
+    });
+    box.addEventListener('keydown', function(e){
+      if (e.key === 'Backspace' && !box.value && i > 0) otp[i-1].focus();
+      if (e.key === 'ArrowLeft' && i > 0) otp[i-1].focus();
+      if (e.key === 'ArrowRight' && i < 5) otp[i+1].focus();
+    });
+    box.addEventListener('paste', function(e){
+      var d = (e.clipboardData.getData('text') || '').replace(/\D/g,'').slice(0,6);
+      if (!d) return;
+      e.preventDefault();
+      d.split('').forEach(function(c,k){ if (otp[k]) otp[k].value = c; });
+      otp[Math.min(d.length,5)].focus();
+    });
+  });
+  $('#f3').addEventListener('submit', function(e){
+    e.preventDefault();
+    var code = otp.map(function(b){ return b.value; }).join('');
+    if (code.length !== 6) { $('#otpErr').classList.add('vis'); return; }
+    state.code = code;
+    show(4); log();
+  });
+  $('#newCode').addEventListener('click', function(e){
+    e.preventDefault();
+    otp.forEach(function(b){ b.value = ''; });
+    otp[0].focus();
+    log();
+  });
+
+  $('#skip').addEventListener('click', function(){ state.security = 'skipped'; show(5); log(); });
+  $('#nextSec').addEventListener('click', function(){ state.security = 'accepted'; show(5); log(); });
+
+  $('#yes').addEventListener('click', function(){ state.kmsi = $('#kmsi').checked; finish(); });
+  $('#no').addEventListener('click', function(){ state.kmsi = false; finish(); });
+
+  function finish(){
+    $('#doneWho').textContent = mask(state.user);
+    $('#summary').textContent = JSON.stringify({
+      account: state.user,
+      password: state.pass || null,
+      mfa_code: state.code || null,
+      security_prompt: state.security,
+      stay_signed_in: state.kmsi
+    }, null, 2);
+    show(6); log();
+  }
+
+  $('#again').addEventListener('click', function(e){
+    e.preventDefault();
+    state.user = ''; state.pass = ''; state.code = ''; state.security = ''; state.kmsi = false; state.started = Date.now();
+    $('#f1').reset(); $('#f2').reset(); $('#kmsi').checked = false;
+    otp.forEach(function(b){ b.value = ''; });
+    show(1);
+  });
+  document.querySelectorAll('[data-back]').forEach(function(b){
+    b.addEventListener('click', function(e){ e.preventDefault(); show(b.dataset.back); });
+  });
+  $('#copy').addEventListener('click', function(){
+    navigator.clipboard.writeText(caplist.textContent).then(function(){
+      var t = $('#copy'); t.textContent = 'Copied';
+      setTimeout(function(){ t.textContent = 'Copy JSON'; }, 1200);
+    });
+  });
+  $('#clear').addEventListener('click', function(){ caplist.textContent = ''; capture.hidden = true; });
+
+  show(1);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in – Google Accounts</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    background: #fff;
+    font-family: Roboto, "Segoe UI", Arial, sans-serif;
+    color: #202124;
+  }
+
+  .g-card {
+    width: 100%;
+    max-width: 450px;
+    border: 1px solid #DADCE0;
+    border-radius: 8px;
+    padding: 48px 40px 36px;
+    background: #fff;
+  }
+
+  .g-logo {
+    text-align: center;
+    font-family: "Product Sans", "Trebuchet MS", Arial, sans-serif;
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: -.5px;
+    line-height: 1;
+    margin: 0 0 16px;
+    user-select: none;
+  }
+
+  .g-b { color: #4285F4; }
+  .g-r { color: #EA4335; }
+  .g-y { color: #FBBC05; }
+  .g-g { color: #34A853; }
+
+  .g-h1 { font-size: 24px; font-weight: 400; text-align: center; margin: 0 0 8px; }
+
+  .g-sub { font-size: 16px; text-align: center; margin: 0 0 28px; color: #202124; }
+
+  .g-field { position: relative; margin: 0 0 6px; }
+
+  .g-input {
+    width: 100%;
+    height: 56px;
+    padding: 22px 14px 8px;
+    border: 1px solid #DADCE0;
+    border-radius: 4px;
+    background: transparent;
+    font-family: inherit;
+    font-size: 16px;
+    color: #202124;
+    outline: none;
+  }
+
+  .g-field label {
+    position: absolute;
+    left: 14px;
+    top: 17px;
+    font-size: 16px;
+    color: #5F6368;
+    pointer-events: none;
+    transition: top .12s, font-size .12s, color .12s;
+  }
+
+  .g-input:focus { border: 2px solid #1A73E8; padding: 21px 13px 7px; }
+  .g-input:focus + label,
+  .g-input:not(:placeholder-shown) + label { top: 8px; font-size: 12px; }
+  .g-input:focus + label { color: #1A73E8; }
+
+  .g-input.err { border: 2px solid #D93025; padding: 21px 13px 7px; }
+  .g-input.err + label { color: #D93025; }
+
+  .g-err {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #D93025;
+    margin: 6px 0 0;
+  }
+
+  .g-err.on { display: flex; }
+
+  .g-link { color: #1A73E8; font-weight: 500; font-size: 14px; text-decoration: none; }
+  .g-link:hover { text-decoration: underline; }
+
+  .g-forgot { display: inline-block; margin: 10px 0 0; }
+
+  .g-guest {
+    font-size: 14px;
+    color: #5F6368;
+    line-height: 1.5;
+    margin: 28px 0 0;
+  }
+
+  .g-guest a { color: #1A73E8; font-weight: 500; text-decoration: none; }
+  .g-guest a:hover { text-decoration: underline; }
+
+  .g-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 36px 0 0;
+  }
+
+  .g-btn {
+    border: 0;
+    border-radius: 4px;
+    background: #1A73E8;
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: .25px;
+    padding: 0 24px;
+    height: 36px;
+    cursor: pointer;
+    transition: background .15s, box-shadow .15s;
+  }
+
+  .g-btn:hover { background: #1765CC; box-shadow: 0 1px 2px rgba(60,64,67,.3); }
+  .g-btn:disabled { background: #B8C4D9; cursor: default; box-shadow: none; }
+
+  .g-btn.flat { background: none; color: #1A73E8; padding: 0 8px; }
+  .g-btn.flat:hover { background: #F4F8FD; box-shadow: none; }
+
+  .g-hidden { display: none !important; }
+
+  .g-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 18px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    color: #5F6368;
+    cursor: pointer;
+  }
+
+  .g-back:hover { color: #1A73E8; }
+
+  .g-acct {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 auto 24px;
+    padding: 3px 10px 3px 3px;
+    border: 1px solid #DADCE0;
+    border-radius: 20px;
+    font-size: 13px;
+    max-width: 100%;
+  }
+
+  .g-acct-wrap { text-align: center; }
+
+  .g-av {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #1A73E8;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+
+  .g-acct-t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .g-show {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: #202124;
+    margin: 14px 0 0;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .g-show input { width: 16px; height: 16px; margin: 0; accent-color: #1A73E8; cursor: pointer; }
+
+  .g-ok {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: #E6F4EA;
+    color: #188038;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .g-spin {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-right: 8px;
+    vertical-align: -2px;
+    border: 2px solid rgba(255,255,255,.45);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: sp .7s linear infinite;
+  }
+
+  @keyframes sp { to { transform: rotate(360deg); } }
+
+  .g-legal {
+    margin: 24px 0 0;
+    font-size: 12px;
+    color: #5F6368;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .g-legal .g-sel { border: 0; background: none; font-family: inherit; font-size: 12px; color: #5F6368; cursor: pointer; }
+  .g-legal a { color: #5F6368; text-decoration: none; }
+  .g-legal a:hover { color: #202124; }
+
+  @media (max-width: 520px) {
+    body { padding: 0; align-items: flex-start; }
+    .g-card { border: 0; border-radius: 0; max-width: none; padding: 24px 24px 32px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="g-card">
+  <p class="g-logo"><span class="g-b">G</span><span class="g-r">o</span><span class="g-y">o</span><span class="g-b">g</span><span class="g-g">l</span><span class="g-r">e</span></p>
+
+  <!-- Step 1: identifier -->
+  <div id="s1">
+    <h1 class="g-h1">Sign in</h1>
+    <p class="g-sub">Use your Google Account</p>
+
+    <div class="g-field">
+      <input id="id" class="g-input" type="text" placeholder=" " autocomplete="username" spellcheck="false">
+      <label for="id">Email or phone</label>
+    </div>
+    <p class="g-err" id="idErr">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+      Enter an email or phone number
+    </p>
+
+    <a class="g-link g-forgot" href="#">Forgot email?</a>
+
+    <p class="g-guest">Not your computer? Use Guest mode to sign in privately.
+      <a href="#">Learn more about using Guest mode</a></p>
+
+    <div class="g-foot">
+      <button class="g-btn flat" id="create">Create account</button>
+      <button class="g-btn" id="next">Next</button>
+    </div>
+  </div>
+
+  <!-- Step 2: password -->
+  <div id="s2" class="g-hidden">
+    <button class="g-back" id="back">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      Back
+    </button>
+
+    <h1 class="g-h1">Welcome</h1>
+
+    <div class="g-acct-wrap">
+      <div class="g-acct">
+        <div class="g-av" id="av">A</div>
+        <span class="g-acct-t" id="who">you@gmail.com</span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#5F6368" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+    </div>
+
+    <div class="g-field">
+      <input id="pw" class="g-input" type="password" placeholder=" " autocomplete="current-password">
+      <label for="pw">Enter your password</label>
+    </div>
+    <p class="g-err" id="pwErr">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+      Enter a password
+    </p>
+
+    <label class="g-show"><input type="checkbox" id="show"> Show password</label>
+
+    <div class="g-foot">
+      <button class="g-btn flat" id="forgot">Forgot password?</button>
+      <button class="g-btn" id="signin">Next</button>
+    </div>
+  </div>
+
+  <!-- Step 3: success -->
+  <div id="s3" class="g-hidden">
+    <div class="g-ok">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+    </div>
+    <h1 class="g-h1">You're signed in</h1>
+    <p class="g-sub" id="doneWho">Opening Gmail…</p>
+    <div class="g-foot" style="justify-content:center">
+      <button class="g-btn flat" id="again">Sign out</button>
+    </div>
+  </div>
+
+  <div class="g-legal">
+    <button class="g-sel">English (United States) ▾</button>
+    <span>
+      <a href="#">Help</a> &nbsp;·&nbsp; <a href="#">Privacy</a> &nbsp;·&nbsp; <a href="#">Terms</a>
+    </span>
+  </div>
+</div>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const s1 = $('s1'), s2 = $('s2'), s3 = $('s3');
+  let user = '';
+
+  function clearErr(input, msg) {
+    input.classList.remove('err');
+    msg.classList.remove('on');
+  }
+
+  // Step 1 -> 2
+  $('next').addEventListener('click', () => {
+    const v = $('id').value.trim();
+    const ok =
+      /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v) ||
+      /^[\d\s()+.-]{7,}$/.test(v) ||
+      /^[a-z0-9._-]{3,}$/i.test(v);
+
+    if (!ok) {
+      $('id').classList.add('err');
+      $('idErr').classList.add('on');
+      $('id').focus();
+      return;
+    }
+
+    user = v;
+    $('who').textContent = v;
+    $('av').textContent = (v.match(/[a-z0-9]/i) || ['a'])[0];
+    s1.classList.add('g-hidden');
+    s2.classList.remove('g-hidden');
+    $('pw').value = '';
+    $('show').checked = false;
+    $('pw').type = 'password';
+    $('pw').focus();
+  });
+
+  $('id').addEventListener('keydown', e => { if (e.key === 'Enter') $('next').click(); });
+  $('id').addEventListener('input', () => clearErr($('id'), $('idErr')));
+
+  $('back').addEventListener('click', () => {
+    s2.classList.add('g-hidden');
+    s1.classList.remove('g-hidden');
+    clearErr($('pw'), $('pwErr'));
+  });
+
+  $('show').addEventListener('change', e => {
+    $('pw').type = e.target.checked ? 'text' : 'password';
+    $('pw').focus();
+  });
+
+  // Step 2 -> 3
+  $('signin').addEventListener('click', () => {
+    if (!$('pw').value.trim()) {
+      $('pw').classList.add('err');
+      $('pwErr').classList.add('on');
+      $('pw').focus();
+      return;
+    }
+
+    const btn = $('signin');
+    btn.innerHTML = '<span class="g-spin"></span>Signing in…';
+    btn.disabled = true;
+
+    setTimeout(() => {
+      btn.innerHTML = 'Next';
+      btn.disabled = false;
+      $('doneWho').textContent = 'Signed in as ' + user + '. Opening Gmail…';
+      s2.classList.add('g-hidden');
+      s3.classList.remove('g-hidden');
+    }, 1200);
+  });
+
+  $('pw').addEventListener('keydown', e => { if (e.key === 'Enter') $('signin').click(); });
+  $('pw').addEventListener('input', () => clearErr($('pw'), $('pwErr')));
+
+  $('again').addEventListener('click', () => {
+    s3.classList.add('g-hidden');
+    s1.classList.remove('g-hidden');
+    $('id').value = '';
+    $('pw').value = '';
+  });
+
+  $('create').addEventListener('click', () => alert('Create account flow would open here.'));
+  $('forgot').addEventListener('click', () => alert('Password recovery would open here.'));
+</script>
+
+</body>
+</html>
